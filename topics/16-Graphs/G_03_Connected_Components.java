@@ -48,12 +48,51 @@ public class G_03_Connected_Components
         return count;
     }
 
+    public static int findCircleNum(int[][] isConnected)  // LC 547
+    {
+        int n = isConnected.length;
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+
+        for (int i = 0; i <= isConnected.length; i++)
+        {
+            adj.add(new ArrayList<>());
+        }
+
+        for(int i = 0 ; i < isConnected.length ; i++)
+        {
+            for(int j = 0 ; j < isConnected[i].length ;j++)
+            {
+                if(isConnected[i][j] == 1 && i != j)
+                {
+                    adj.get(i).add(j);
+                }
+            }
+        }
+
+        boolean visited[] = new boolean[n + 1];
+        int count = 0;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (visited[i] == false)
+            {
+                count++;
+                dfs(i, adj, visited);
+            }
+        }
+        return count;
+    }
+
     public static void main(String[] args)
     {
         int edges[][] = { { 0, 1 }, { 2, 1 }, { 3, 4 } };
         int V = 5;
 
         System.out.println(No_of_Components(V, edges));
+
+        int[][] isConnected = new int[][]{{1, 1, 0}, {1, 1, 0}, {0, 0, 1}};
+        
+        System.out.println(findCircleNum(isConnected));
 
     }
 }
