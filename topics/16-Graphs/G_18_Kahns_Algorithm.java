@@ -2,7 +2,7 @@ import java.util.*;
 
 public class G_18_Kahns_Algorithm
 {
-    public static int[] topological_sort(int v, int adj[][])
+    public static int[] topological_sort(int v, int adj[][]) // this uses BFS
     {
         int indegree[] = new int[v];
 

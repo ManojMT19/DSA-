@@ -3,6 +3,8 @@ import java.util.Stack;
 
 public class G_17_Topological_Sort
 {
+    // This can be applied only in DAG - Directed Acyclic Graph
+    
     public static void dfs(int node, int visited[], Stack<Integer> st, int adj[][])
     {
         visited[node] = 1;
@@ -16,7 +18,7 @@ public class G_17_Topological_Sort
         st.push(node);
     }
 
-    public static ArrayList<Integer> topological_sort(int v, int adj[][])
+    public static ArrayList<Integer> topological_sort(int v, int adj[][])  // this uses DFS
     {
         int visited[] = new int[v];
 

@@ -41,7 +41,7 @@ public class G_19_Detect_Cycle_using_Kahns_Algo
             }
         }
 
-        if(count == v)return false;
+        if(count == v)return false; // here if count < v we can say that it contains a cycle 
 
         return true;
     }

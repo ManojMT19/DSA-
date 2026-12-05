@@ -79,7 +79,7 @@ public class G_13_Detect_Cycles_Undirected_Graphs
             if (visited[i] != 1)
             {
                 visited[i] = -1;
-                if (bfs(i, visited, adj))
+                if (dfs(i,0, visited, adj))
                     return true;
             }
         }
